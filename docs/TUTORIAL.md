@@ -40,13 +40,13 @@ const rows = makeRows(offset, Math.min(limit, TOTAL_ROWS - offset));
 
 `GET /api/rows?offset=0&limit=1000`
 
-| 欄位 | 定義 |
-|---|---|
-| offset | 0-based，0–10,000,000，預設 0 |
-| limit | 1–10,000，預設 1,000 |
-| total | 固定 10,000,000 |
-| simulatedDelayMs | 人工等待值，不等於 RTT |
-| rows | 實際回傳資料，最後一頁可少於 limit |
+| 欄位             | 定義                               |
+| ---------------- | ---------------------------------- |
+| offset           | 0-based，0–10,000,000，預設 0      |
+| limit            | 1–10,000，預設 1,000               |
+| total            | 固定 10,000,000                    |
+| simulatedDelayMs | 人工等待值，不等於 RTT             |
+| rows             | 實際回傳資料，最後一頁可少於 limit |
 
 範例（示意延遲 250ms）：
 
@@ -159,8 +159,14 @@ scrollTop = clamp(index * rowHeight, 0, logicalRange)
 
 ```ts
 const state = shallowRef(controller.getSnapshot());
-controller.subscribe(() => { state.value = controller.getSnapshot(); });
-watch(() => state.value.version, v => controller.committed(v), { flush: 'post' });
+controller.subscribe(() => {
+  state.value = controller.getSnapshot();
+});
+watch(
+  () => state.value.version,
+  (v) => controller.committed(v),
+  { flush: 'post' },
+);
 ```
 
 `shallowRef` 只追蹤 snapshot reference，避免深層代理大量 rows。每次 publish 都建立新 snapshot；舊 block/row reference 保持不變。`RowBlock.vue` 使用 `v-for` 與穩定 key。post-flush watch 在 Vue DOM 更新後回報版本，並在卸載時解除訂閱及停止請求。
@@ -170,7 +176,9 @@ watch(() => state.value.version, v => controller.committed(v), { flush: 'post' }
 ```tsx
 const state = useSyncExternalStore(controller.subscribe, controller.getSnapshot);
 useLayoutEffect(() => controller.committed(state.version), [controller, state.version]);
-const RowBlock = memo(function RowBlock({ block }: { block: Block }) { /* ... */ });
+const RowBlock = memo(function RowBlock({ block }: { block: Block }) {
+  /* ... */
+});
 ```
 
 `useSyncExternalStore` 將共用 external store 接入 React；snapshot identity 必須穩定直至 publish。`useLayoutEffect` 在 DOM commit 後、paint 前回報版本。`memo` 在 block prop reference 未變時跳過舊區塊重新 render。教學程式不包 development StrictMode，避免其額外檢查影響對照。此 store update 偏同步，沒有專門展示 React concurrent rendering、startTransition 或 Suspense，勿用結果概括框架全部能力。
@@ -185,18 +193,18 @@ const RowBlock = memo(function RowBlock({ block }: { block: Block }) { /* ... */
 
 ## 12. 指標的正確解讀
 
-| 指標 | 量測 | 限制 |
-|---|---|---|
-| 首次 DOM 提交 | start 至第一批框架 commit ack | 包含資料等待；不等於 FCP 或 paint |
-| 全部 DOM 提交 | start 至最後一批 commit ack 後 | Virtual 永不全量提交，因此顯示 —；Infinite 未載完也顯示 — |
-| 最近 1 秒 FPS | requestAnimationFrame 次數 / 時間 | 近似更新率，不是實際每一幀都繪製 |
-| JS Heap | performance.memory.usedJSHeapSize | 非標準估算，部分 Chromium 支援；不含全部 DOM/native memory |
-| Long Tasks | PerformanceObserver longtask，開始後 >=50ms 的任務 | 瀏覽器支援時可用；計數會持續至重置或取消；不是 TBT |
-| 最長 Long Task | 已觀察 longtask 最大 duration | Observer 非同步，可能晚於完成狀態 |
-| DOM 資料列 | querySelectorAll('[data-row]').length | 不是全部節點數，取樣本身有成本；累積模式可按測量更新 |
-| API 請求數 | 實際啟動的 fetch | 於批次提交／錯誤時同步，可能不即時顯示在途請求 |
-| API 平均成功耗時 | fetch 開始至 JSON 解析完成，成功請求平均 | 含 proxy、網路、序列化、解析；失敗/取消不計平均 |
-| API 快取頁數 | 當前 LRU 頁數 | 不含 DOM 保留的 rows 或在途頁 |
+| 指標             | 量測                                               | 限制                                                       |
+| ---------------- | -------------------------------------------------- | ---------------------------------------------------------- |
+| 首次 DOM 提交    | start 至第一批框架 commit ack                      | 包含資料等待；不等於 FCP 或 paint                          |
+| 全部 DOM 提交    | start 至最後一批 commit ack 後                     | Virtual 永不全量提交，因此顯示 —；Infinite 未載完也顯示 —  |
+| 最近 1 秒 FPS    | requestAnimationFrame 次數 / 時間                  | 近似更新率，不是實際每一幀都繪製                           |
+| JS Heap          | performance.memory.usedJSHeapSize                  | 非標準估算，部分 Chromium 支援；不含全部 DOM/native memory |
+| Long Tasks       | PerformanceObserver longtask，開始後 >=50ms 的任務 | 瀏覽器支援時可用；計數會持續至重置或取消；不是 TBT         |
+| 最長 Long Task   | 已觀察 longtask 最大 duration                      | Observer 非同步，可能晚於完成狀態                          |
+| DOM 資料列       | querySelectorAll('[data-row]').length              | 不是全部節點數，取樣本身有成本；累積模式可按測量更新       |
+| API 請求數       | 實際啟動的 fetch                                   | 於批次提交／錯誤時同步，可能不即時顯示在途請求             |
+| API 平均成功耗時 | fetch 開始至 JSON 解析完成，成功請求平均           | 含 proxy、網路、序列化、解析；失敗/取消不計平均            |
+| API 快取頁數     | 當前 LRU 頁數                                      | 不含 DOM 保留的 rows 或在途頁                              |
 
 要量 paint、layout、scripting、GC，使用 Chrome DevTools Performance trace；看整體記憶體用 Browser Task Manager、Memory heap snapshot。Performance 錄製本身增加開銷，報告應記載是否開啟 DevTools。
 

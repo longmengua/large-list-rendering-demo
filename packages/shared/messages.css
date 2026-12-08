@@ -1,5 +1,588 @@
-.message-demo{color:#203832}.message-demo .eyebrow{font-size:11px;letter-spacing:2px;font-weight:700;color:#35776b;margin-bottom:10px}.feed-header{display:flex;justify-content:space-between;gap:20px;align-items:center;margin:12px 0 24px}.feed-header h1{font-size:clamp(23px,3vw,32px)}.connection{font-size:12px;white-space:nowrap;color:#926522;border:1px solid #e1d5b9;border-radius:20px;padding:6px 12px;background:#fff9eb}.connection.online{color:#236e54;background:#eaf7f0;border-color:#c6e6d7}.feed-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.feed-stats>div{background:#fff;border:1px solid #dae4df;border-radius:12px;padding:14px 18px}.feed-stats small{display:block;font-size:12px;color:#647a71}.feed-stats strong{font-size:26px;display:block;font-variant-numeric:tabular-nums;margin-top:4px}.feed-stats strong small{display:inline;font-weight:400}.feed-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}.feed-panel,.notification-panel{background:white;border:1px solid #d6e2dc;border-radius:14px;overflow:hidden}.feed-toolbar{padding:18px;display:flex;align-items:center;justify-content:space-between;gap:8px}.feed-toolbar h2{margin:0 0 3px}.feed-toolbar small{font-size:12px}.feed-toolbar button{font-size:13px}.history-toolbar{padding:8px 16px;display:flex;justify-content:center;align-items:center;gap:12px;background:#f4f8f6;border-block:1px solid #e2ebe5}.history-toolbar button{border:0;background:transparent;color:#287360;font-size:13px;padding:4px}.history-toolbar small{font-size:11px}.message-viewport{height:520px;overflow:auto;position:relative;overflow-anchor:none;scrollbar-gutter:stable;outline-offset:-3px}.message-spacer{position:relative}.message-window{position:absolute;top:0;left:0;right:0}.message-row{height:88px;display:flex;gap:12px;padding:14px 18px;border-bottom:1px solid #edf1ee;box-sizing:border-box}.avatar{flex-shrink:0;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#e9f0fa;color:#456596;font-weight:700}.avatar.system{background:#e9f5ed;color:#367a52}.message-content{min-width:0;flex:1}.message-meta{display:flex;gap:10px;align-items:center;font-size:12px;white-space:nowrap}.message-meta time{font-size:10px;color:#7e8e86}.message-meta>span{margin-left:auto;color:#809188;font-size:10px}.message-content p{font-size:13px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.feed-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid #e0e9e3;font-size:11px;color:#63796d}.feed-footer label{display:flex;flex-direction:row;align-items:center;font-weight:400;font-size:12px}.notification-panel{padding:20px;position:sticky;top:16px;box-shadow:0 6px 24px #244e3610}.notification-heading{display:flex;align-items:center;gap:8px;margin-bottom:12px}.notification-heading h2{font-size:14px;margin:0}.notification-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#e5f2eb;color:#237653}.unread-pill{margin-left:auto;border-radius:12px;background:#edf3ef;padding:3px 8px;font-size:11px;white-space:nowrap}.notification-preview{border:1px solid #dbe8df;border-radius:10px;padding:14px;background:#f5faf7;margin:18px 0 12px;min-height:145px}.notification-preview small,.notification-preview time{display:block;font-size:11px;color:#6d8677}.notification-preview strong{display:block;font-size:14px;margin-top:10px}.notification-preview p{font-size:13px;line-height:1.7}.notification-jump{width:100%;margin-bottom:10px}.message-demo button.primary{background:#23674f;border-color:#23674f}.notification-panel hr{border:0;border-top:1px solid #e0e9e3;margin:22px 0}.request-details{font-size:12px;margin:0}.request-details>div{padding:7px 0}.request-details dt{color:#718478}.request-details dd{margin:2px 0 0;overflow-wrap:anywhere}.feed-error{padding:12px;background:#fff0ec;color:#9e3625}.feed-empty{padding:24px;text-align:center;color:#718478}button:focus-visible,input:focus-visible,.message-viewport:focus-visible{outline:3px solid #54a78a;outline-offset:2px}@media(max-width:900px){.feed-layout{grid-template-columns:minmax(0,1fr) 270px}.message-meta time{display:none}}@media(max-width:700px){.feed-layout{display:flex;flex-direction:column}.feed-panel{width:100%}.notification-panel{width:100%;position:static;order:-1;padding:14px}.notification-panel hr,.notification-panel .request-details,.notification-panel>h2,.notification-panel>.note:last-child{display:none}.notification-preview{min-height:0;margin:8px 0;display:none}.notification-panel>.note{margin:4px 0;font-size:11px}.notification-heading{margin-bottom:6px}.notification-jump{margin:8px 0 0}.feed-stats{gap:6px}.feed-stats>div{padding:10px}.feed-stats strong{font-size:21px}.feed-header{align-items:start;flex-direction:column;gap:8px}.message-row{padding:14px 10px;gap:8px}.message-meta{gap:6px}.feed-footer{flex-wrap:wrap}.message-viewport{height:440px}}
-@media(max-width:700px){.notification-preview{display:block;padding:9px 12px}.notification-preview small{font-size:10px}.notification-preview strong{display:inline;font-size:12px;margin:0 6px 0 0}.notification-preview p{display:inline;font-size:12px}.notification-preview time{display:none}.notification-panel{position:sticky;top:6px;z-index:3;box-shadow:0 5px 18px #244e3618}}
+/* 兩個框架共用此樣式；列高須與 MessageFeed 的 ROW = 88 同步。 */
+.message-demo {
+  color: #203832;
+}
 
-.framework-badge{display:inline-block;margin-left:10px;padding:4px 12px;border:1px solid #b9d8ca;border-radius:20px;background:#e7f3ed;color:#205b45;font-size:13px;letter-spacing:0;text-transform:none;vertical-align:middle}
-.performance-panel{margin-bottom:20px;border:1px solid #dae4df;border-radius:12px;background:#fff;overflow:hidden}.performance-panel>summary{cursor:pointer;padding:14px 18px;font-size:14px;font-weight:700}.performance-panel>summary>span{font-size:12px;font-weight:400;color:#647a71;margin-left:12px}.performance-body{padding:0 18px 16px}.performance-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.performance-metrics>div{padding:10px;border:1px solid #e1eae4;border-radius:8px;background:#f6faf8}.performance-metrics small{display:block;font-size:11px}.performance-metrics strong{display:block;font-size:20px;margin-top:4px;font-variant-numeric:tabular-nums}.performance-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}.performance-actions button{font-size:12px;white-space:nowrap}.strategy-notes{margin-top:12px;font-size:12px}.strategy-notes>summary{cursor:pointer;font-weight:600}.strategy-notes dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.strategy-notes dl>div{padding:10px;background:#f6faf8;border-radius:8px}.strategy-notes dt{font-weight:700}.strategy-notes dd{margin:5px 0 0;color:#647a71}@media(max-width:900px){.performance-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.performance-panel>summary>span{display:block;margin:6px 0 0}.performance-body{padding:0 12px 12px}.performance-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.performance-metrics strong{font-size:18px}.performance-actions{align-items:start;flex-direction:column}.framework-badge{font-size:12px}}
+.message-demo .eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #35776b;
+  margin-bottom: 10px;
+}
+
+.feed-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  margin: 12px 0 24px;
+}
+
+.feed-header h1 {
+  font-size: clamp(23px, 3vw, 32px);
+}
+
+.connection {
+  font-size: 12px;
+  white-space: nowrap;
+  color: #926522;
+  border: 1px solid #e1d5b9;
+  border-radius: 20px;
+  padding: 6px 12px;
+  background: #fff9eb;
+}
+
+.connection.online {
+  color: #236e54;
+  background: #eaf7f0;
+  border-color: #c6e6d7;
+}
+
+/* 請求統計：保持數字欄位固定，降低更新時的視覺跳動。 */
+.feed-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.feed-stats > div {
+  background: #fff;
+  border: 1px solid #dae4df;
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.feed-stats small {
+  display: block;
+  font-size: 12px;
+  color: #647a71;
+}
+
+.feed-stats strong {
+  font-size: 26px;
+  display: block;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+}
+
+.feed-stats strong small {
+  display: inline;
+  font-weight: 400;
+}
+
+/* 桌面雙欄：訊息列表與持續可見的通知面板。 */
+.feed-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 20px;
+  align-items: start;
+}
+
+.feed-panel,
+.notification-panel {
+  background: white;
+  border: 1px solid #d6e2dc;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.feed-toolbar {
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.feed-toolbar h2 {
+  margin: 0 0 3px;
+}
+
+.feed-toolbar small {
+  font-size: 12px;
+}
+
+.feed-toolbar button {
+  font-size: 13px;
+}
+
+.history-toolbar {
+  padding: 8px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: #f4f8f6;
+  border-block: 1px solid #e2ebe5;
+}
+
+.history-toolbar button {
+  border: 0;
+  background: transparent;
+  color: #287360;
+  font-size: 13px;
+  padding: 4px;
+}
+
+.history-toolbar small {
+  font-size: 11px;
+}
+
+/* 虛擬列表：只有 viewport 具捲軸，spacer 撐高、window 位移。 */
+.message-viewport {
+  height: 520px;
+  overflow: auto;
+  position: relative;
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
+  outline-offset: -3px;
+}
+
+.message-spacer {
+  position: relative;
+}
+
+.message-window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.message-row {
+  height: 88px;
+  display: flex;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #edf1ee;
+  box-sizing: border-box;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #e9f0fa;
+  color: #456596;
+  font-weight: 700;
+}
+
+.avatar.system {
+  background: #e9f5ed;
+  color: #367a52;
+}
+
+.message-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.message-meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.message-meta time {
+  font-size: 10px;
+  color: #7e8e86;
+}
+
+.message-meta > span {
+  margin-left: auto;
+  color: #809188;
+  font-size: 10px;
+}
+
+.message-content p {
+  font-size: 13px;
+  margin-top: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.feed-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid #e0e9e3;
+  font-size: 11px;
+  color: #63796d;
+}
+
+.feed-footer label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-weight: 400;
+  font-size: 12px;
+}
+
+/* 桌面通知使用 sticky；小螢幕在下方 media query 調整順序與尺寸。 */
+.notification-panel {
+  padding: 20px;
+  position: sticky;
+  top: 16px;
+  box-shadow: 0 6px 24px #244e3610;
+}
+
+.notification-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.notification-heading h2 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.notification-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #e5f2eb;
+  color: #237653;
+}
+
+.unread-pill {
+  margin-left: auto;
+  border-radius: 12px;
+  background: #edf3ef;
+  padding: 3px 8px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.notification-preview {
+  border: 1px solid #dbe8df;
+  border-radius: 10px;
+  padding: 14px;
+  background: #f5faf7;
+  margin: 18px 0 12px;
+  min-height: 145px;
+}
+
+.notification-preview small,
+.notification-preview time {
+  display: block;
+  font-size: 11px;
+  color: #6d8677;
+}
+
+.notification-preview strong {
+  display: block;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.notification-preview p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.notification-jump {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.message-demo button.primary {
+  background: #23674f;
+  border-color: #23674f;
+}
+
+.notification-panel hr {
+  border: 0;
+  border-top: 1px solid #e0e9e3;
+  margin: 22px 0;
+}
+
+.request-details {
+  font-size: 12px;
+  margin: 0;
+}
+
+.request-details > div {
+  padding: 7px 0;
+}
+
+.request-details dt {
+  color: #718478;
+}
+
+.request-details dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.feed-error {
+  padding: 12px;
+  background: #fff0ec;
+  color: #9e3625;
+}
+
+.feed-empty {
+  padding: 24px;
+  text-align: center;
+  color: #718478;
+}
+
+button:focus-visible,
+input:focus-visible,
+.message-viewport:focus-visible {
+  outline: 3px solid #54a78a;
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .feed-layout {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+  .message-meta time {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .feed-layout {
+    display: flex;
+    flex-direction: column;
+  }
+  .feed-panel {
+    width: 100%;
+  }
+  .notification-panel {
+    width: 100%;
+    position: static;
+    order: -1;
+    padding: 14px;
+  }
+  .notification-panel hr,
+  .notification-panel .request-details,
+  .notification-panel > h2,
+  .notification-panel > .note:last-child {
+    display: none;
+  }
+  .notification-preview {
+    min-height: 0;
+    margin: 8px 0;
+    display: none;
+  }
+  .notification-panel > .note {
+    margin: 4px 0;
+    font-size: 11px;
+  }
+  .notification-heading {
+    margin-bottom: 6px;
+  }
+  .notification-jump {
+    margin: 8px 0 0;
+  }
+  .feed-stats {
+    gap: 6px;
+  }
+  .feed-stats > div {
+    padding: 10px;
+  }
+  .feed-stats strong {
+    font-size: 21px;
+  }
+  .feed-header {
+    align-items: start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .message-row {
+    padding: 14px 10px;
+    gap: 8px;
+  }
+  .message-meta {
+    gap: 6px;
+  }
+  .feed-footer {
+    flex-wrap: wrap;
+  }
+  .message-viewport {
+    height: 440px;
+  }
+}
+
+@media (max-width: 700px) {
+  .notification-preview {
+    display: block;
+    padding: 9px 12px;
+  }
+  .notification-preview small {
+    font-size: 10px;
+  }
+  .notification-preview strong {
+    display: inline;
+    font-size: 12px;
+    margin: 0 6px 0 0;
+  }
+  .notification-preview p {
+    display: inline;
+    font-size: 12px;
+  }
+  .notification-preview time {
+    display: none;
+  }
+  .notification-panel {
+    position: sticky;
+    top: 6px;
+    z-index: 3;
+    box-shadow: 0 5px 18px #244e3618;
+  }
+}
+
+.framework-badge {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 4px 12px;
+  border: 1px solid #b9d8ca;
+  border-radius: 20px;
+  background: #e7f3ed;
+  color: #205b45;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: middle;
+}
+
+/* 同頁的效能資訊與策略說明，使用原生 details 提供展開操作。 */
+.performance-panel {
+  margin-bottom: 20px;
+  border: 1px solid #dae4df;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.performance-panel > summary {
+  cursor: pointer;
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.performance-panel > summary > span {
+  font-size: 12px;
+  font-weight: 400;
+  color: #647a71;
+  margin-left: 12px;
+}
+
+.performance-body {
+  padding: 0 18px 16px;
+}
+
+.performance-metrics {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.performance-metrics > div {
+  padding: 10px;
+  border: 1px solid #e1eae4;
+  border-radius: 8px;
+  background: #f6faf8;
+}
+
+.performance-metrics small {
+  display: block;
+  font-size: 11px;
+}
+
+.performance-metrics strong {
+  display: block;
+  font-size: 20px;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.performance-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.performance-actions button {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.strategy-notes {
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.strategy-notes > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.strategy-notes dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.strategy-notes dl > div {
+  padding: 10px;
+  background: #f6faf8;
+  border-radius: 8px;
+}
+
+.strategy-notes dt {
+  font-weight: 700;
+}
+
+.strategy-notes dd {
+  margin: 5px 0 0;
+  color: #647a71;
+}
+
+@media (max-width: 900px) {
+  .performance-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .performance-panel > summary > span {
+    display: block;
+    margin: 6px 0 0;
+  }
+  .performance-body {
+    padding: 0 12px 12px;
+  }
+  .performance-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .performance-metrics strong {
+    font-size: 18px;
+  }
+  .performance-actions {
+    align-items: start;
+    flex-direction: column;
+  }
+  .framework-badge {
+    font-size: 12px;
+  }
+}

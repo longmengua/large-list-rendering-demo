@@ -17,9 +17,12 @@
     "build": "npm run build --workspaces",
     "typecheck:core": "tsc -p tsconfig.core.json",
     "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/*.test.mjs",
-    "bench:api": "node server/benchmark.mjs"
+    "bench:api": "node server/benchmark.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "prettier": "3.10.2",
     "typescript": "~5.8.3"
   }
 }

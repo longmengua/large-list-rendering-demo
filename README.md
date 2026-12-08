@@ -37,11 +37,11 @@ npm run dev:react
 
 ## 訊息 API
 
-| 路徑 | 行為 |
-|---|---|
-| `/messages-api/messages?limit=100` | 最新 100 筆 |
+| 路徑                                           | 行為                                          |
+| ---------------------------------------------- | --------------------------------------------- |
+| `/messages-api/messages?limit=100`             | 最新 100 筆                                   |
 | `/messages-api/messages?limit=100&before=<ID>` | 指定 ID 之前的 100 筆，伺服器每頁上限固定 100 |
-| `/messages-api/events` | SSE 推播，支援自動重連 |
+| `/messages-api/events`                         | SSE 推播，支援自動重連                        |
 
 通知是頁面內的通知視窗，無須瀏覽器通知權限。可在 DevTools → Network 篩選 messages 觀察分頁與 SSE。
 
@@ -61,6 +61,19 @@ npm run preview --workspace=react-demo
 ```
 
 Vite preview 也提供本機 Mock API；若只部署 dist 靜態檔案，需另外接上後端。此專案用於本機教學，沒有真實資料庫或正式訊息持久化。
+
+## 教材閱讀與程式碼格式
+
+先閱讀 [目前版本的程式碼導讀](docs/CODE_GUIDE.md)，再對照 Vue 與 React 的 MessageFeed。程式碼包含中文註解，說明狀態、游標分頁、捲動補償、SSE 重連、DOM 提交與效能量測。
+
+```bash
+# 修改後統一縮排與換行
+npm run format
+# 檢查是否符合教材格式
+npm run format:check
+```
+
+專案固定 Prettier 版本，採 2 空格縮排、90 字元目標行寬；HTML、Vue 與 JSX 的多個屬性各自換行，方便逐段講解。formatter 不會改寫程式邏輯。
 
 ## 專案結構
 
