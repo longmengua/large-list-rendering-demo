@@ -1,0 +1,25 @@
+{
+  "name": "large-list-rendering-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@10.11.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:server": "node --experimental-strip-types server/index.mjs",
+    "dev:vue": "npm run dev --workspace=vue-demo",
+    "dev:react": "npm run dev --workspace=react-demo",
+    "build": "npm run build --workspaces",
+    "typecheck:core": "tsc -p tsconfig.core.json",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/*.test.mjs",
+    "bench:api": "node server/benchmark.mjs"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3"
+  }
+}
